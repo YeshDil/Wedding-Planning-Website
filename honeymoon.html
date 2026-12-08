@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lanka Honeymoon Destinations | Ceylon Vows</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#1F2421]">
+  <div id="site-navbar"></div>
+
+  <section class="pt-32 pb-12 bg-[#122925] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#DFC285] font-semibold mb-2">Scaling to 200 Stays • Luxury &rarr; Mid-Range &rarr; Budget</p>
+      <h1 data-i18n="honeymoon_title" class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-3">Sri Lanka Honeymoon Destinations</h1>
+      <p data-i18n="honeymoon_sub" class="max-w-2xl text-sm sm:text-base text-white/80">
+        Ordered starting with Jetwing Vil Uyana from Luxury down to Mid-Range and Budget getaways with direct official links.
+      </p>
+    </div>
+  </section>
+
+  <section class="sticky top-20 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#C8A25A]/25 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+        <input id="hm-search" type="text" placeholder="Search resort or destination (e.g. Vil Uyana, Ella, Galle)..." class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm focus:outline-none focus:border-[#1B3B36]" />
+        <select id="hm-district" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none"></select>
+        <select id="hm-tier" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none">
+          <option value="all">All Tiers (Luxury &rarr; Mid-Range &rarr; Budget)</option>
+          <option value="Best">Best (Luxury Resorts)</option>
+          <option value="Normal Budget">Normal Budget (Mid-Range)</option>
+          <option value="Low Budget">Low Budget (Clean Text Cards)</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <span id="hm-count" class="font-semibold text-[#626B66]"></span>
+        <button id="hm-reset" type="button" data-i18n="btn_reset" class="font-bold text-[#1B3B36] underline">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[50vh]">
+    <div id="hm-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <div id="hm-loadmore-wrap" class="hidden text-center mt-10">
+      <button id="hm-loadmore-btn" type="button" data-i18n="btn_load_more" class="px-8 py-3 rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white text-sm font-semibold shadow-md transition">
+        Load More Listings
+      </button>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.CEYLON_VOWS_DATA;
+      const PAGE_SIZE = 9;
+      let visibleLimit = PAGE_SIZE;
+
+      const searchEl = document.getElementById('hm-search');
+      const distEl = document.getElementById('hm-district');
+      const tierEl = document.getElementById('hm-tier');
+      const gridEl = document.getElementById('hm-grid');
+      const countEl = document.getElementById('hm-count');
+      const loadWrap = document.getElementById('hm-loadmore-wrap');
+
+      window.populateDistrictSelect(distEl, true);
+      const qDist = window.getQueryParam('district');
+      const qTier = window.getQueryParam('tier');
+      if (qDist && data.districts.some(d => d.id === qDist)) distEl.value = qDist;
+      if (qTier && data.tiers.includes(qTier)) tierEl.value = qTier;
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const dist = distEl.value;
+        const tier = tierEl.value;
+
+        const filtered = [...data.honeymoonDestinations]
+          .sort((a, b) => a.rank - b.rank)
+          .filter(h => {
+            const matchDist = dist === 'all' || h.district === dist;
+            const matchTier = tier === 'all' || h.tier === tier;
+            const matchQ = !q || h.name.toLowerCase().includes(q) || h.location.toLowerCase().includes(q) || h.tierLabel.toLowerCase().includes(q);
+            return matchDist && matchTier && matchQ;
+          });
+
+        const visible = filtered.slice(0, visibleLimit);
+        countEl.textContent = `Showing ${visible.length} of ${filtered.length} verified honeymoon stay${filtered.length === 1 ? '' : 's'}`;
+        loadWrap.classList.toggle('hidden', visible.length >= filtered.length);
+
+        gridEl.innerHTML = visible.map(h => window.renderDirectoryCard({
+          id: h.id,
+          rank: h.rank,
+          itemType: 'Honeymoon Resort',
+          name: h.name,
+          district: h.district,
+          location: h.location,
+          tier: h.tier,
+          subLabel: h.tierLabel,
+          verificationStatus: h.verificationStatus,
+          priceLabel: h.priceLabel,
+          website: h.website,
+          image: h.image,
+          badge: h.tierLabel,
+          description: h.description,
+          items: h.highlights,
+          href: 'honeymoon.html',
+          detailBtnKey: 'btn_highlights',
+          outboundBtnKey: 'btn_book_direct',
+          primaryOutbound: true,
+          utmCampaign: 'honeymoon_directory'
+        })).join('');
+      }
+
+      searchEl.addEventListener('input', () => { visibleLimit = PAGE_SIZE; render(); });
+      distEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; render(); });
+      tierEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; render(); });
+      document.getElementById('hm-loadmore-btn').addEventListener('click', () => { visibleLimit += PAGE_SIZE; render(); });
+      document.getElementById('hm-reset').addEventListener('click', () => {
+        searchEl.value = '';
+        distEl.value = 'all';
+        tierEl.value = 'all';
+        visibleLimit = PAGE_SIZE;
+        render();
+      });
+
+      window.addEventListener('cv-lang-change', () => {
+        const cur = distEl.value;
+        window.populateDistrictSelect(distEl, true);
+        distEl.value = cur;
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

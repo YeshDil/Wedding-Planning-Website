@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sri Lankan Event Planners | Ceylon Vows</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#1F2421]">
+  <div id="site-navbar"></div>
+
+  <section class="pt-32 pb-12 bg-[#122925] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#DFC285] font-semibold mb-2">Scaling to 50 Planners Across Sri Lanka</p>
+      <h1 data-i18n="planners_title" class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-3">Wedding & Event Planners</h1>
+      <p data-i18n="planners_sub" class="max-w-2xl text-sm sm:text-base text-white/80">
+        Verified Sri Lankan wedding planners across Best, Normal Budget, and Low Budget tiers — handling Nekath timelines, multi-day destination logistics, and day-of coordination.
+      </p>
+    </div>
+  </section>
+
+  <section class="sticky top-20 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#C8A25A]/25 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 mb-3">
+        <input id="ep-search" type="text" placeholder="Search planner (e.g. Magical Moments, Kairos, Anywhera)..." class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm focus:outline-none focus:border-[#1B3B36]" />
+        <select id="ep-district" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none"></select>
+        <select id="ep-tier" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none">
+          <option value="all">All Budget Tiers (Best / Normal / Low)</option>
+          <option value="Best">Best (Luxury Full Planning)</option>
+          <option value="Normal Budget">Normal Budget</option>
+          <option value="Low Budget">Low Budget (Clean Text Cards)</option>
+        </select>
+      </div>
+      <div class="flex items-center justify-between text-xs">
+        <span id="ep-count" class="font-semibold text-[#626B66]"></span>
+        <button id="ep-reset" type="button" data-i18n="btn_reset" class="font-bold text-[#1B3B36] underline">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[50vh]">
+    <div id="ep-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <div id="ep-loadmore-wrap" class="hidden text-center mt-10">
+      <button id="ep-loadmore-btn" type="button" data-i18n="btn_load_more" class="px-8 py-3 rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white text-sm font-semibold shadow-md transition">
+        Load More Listings
+      </button>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.CEYLON_VOWS_DATA;
+      const PAGE_SIZE = 9;
+      let visibleLimit = PAGE_SIZE;
+
+      const searchEl = document.getElementById('ep-search');
+      const distEl = document.getElementById('ep-district');
+      const tierEl = document.getElementById('ep-tier');
+      const gridEl = document.getElementById('ep-grid');
+      const countEl = document.getElementById('ep-count');
+      const loadWrap = document.getElementById('ep-loadmore-wrap');
+
+      window.populateDistrictSelect(distEl, true);
+      const qDist = window.getQueryParam('district');
+      const qTier = window.getQueryParam('tier');
+      if (qDist && data.districts.some(d => d.id === qDist)) distEl.value = qDist;
+      if (qTier && data.tiers.includes(qTier)) tierEl.value = qTier;
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const dist = distEl.value;
+        const tier = tierEl.value;
+
+        const filtered = data.eventPlanners.filter(ep => {
+          const matchDist = dist === 'all' || ep.district === dist || ep.location.toLowerCase().includes('islandwide');
+          const matchTier = tier === 'all' || ep.tier === tier;
+          const matchQ = !q || ep.name.toLowerCase().includes(q) || ep.description.toLowerCase().includes(q);
+          return matchDist && matchTier && matchQ;
+        });
+
+        const visible = filtered.slice(0, visibleLimit);
+        countEl.textContent = `Showing ${visible.length} of ${filtered.length} verified event planner${filtered.length === 1 ? '' : 's'}`;
+        loadWrap.classList.toggle('hidden', visible.length >= filtered.length);
+
+        gridEl.innerHTML = visible.map(ep => window.renderDirectoryCard({
+          id: ep.id,
+          itemType: 'Event Planner',
+          name: ep.name,
+          district: ep.district,
+          location: ep.location,
+          tier: ep.tier,
+          subLabel: 'Event Planner',
+          verificationStatus: ep.verificationStatus,
+          priceLabel: ep.priceLabel,
+          website: ep.website,
+          image: ep.image,
+          badge: 'Event Planner',
+          description: ep.description,
+          items: ep.highlights,
+          href: 'event-planners.html',
+          utmCampaign: 'event_planners'
+        })).join('');
+      }
+
+      searchEl.addEventListener('input', () => { visibleLimit = PAGE_SIZE; render(); });
+      distEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; render(); });
+      tierEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; render(); });
+      document.getElementById('ep-loadmore-btn').addEventListener('click', () => { visibleLimit += PAGE_SIZE; render(); });
+      document.getElementById('ep-reset').addEventListener('click', () => {
+        searchEl.value = '';
+        distEl.value = 'all';
+        tierEl.value = 'all';
+        visibleLimit = PAGE_SIZE;
+        render();
+      });
+
+      window.addEventListener('cv-lang-change', () => {
+        const cur = distEl.value;
+        window.populateDistrictSelect(distEl, true);
+        distEl.value = cur;
+        render();
+      });
+
+      render();
+    });
+  </script>
+</body>
+</html>

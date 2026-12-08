@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ceylon Vows | Sri Lanka’s 25-District Wedding Planning Directory</title>
+  <meta name="description" content="Explore verified Sri Lankan wedding venues, photographers, bridal salons, decorators, event planners, and honeymoon destinations across all 25 districts by budget tier." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#1F2421]">
+  <div id="site-navbar"></div>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[92vh] flex items-center justify-center pt-24 pb-16 overflow-hidden">
+    <img src="assets/images/hero-wedding.jpg" alt="Luxury outdoor Sri Lankan wedding reception at twilight" class="absolute inset-0 w-full h-full object-cover object-center" />
+    <div class="hero-gradient absolute inset-0"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-[#DFC285]/50 text-[#DFC285] text-xs font-semibold tracking-[0.2em] uppercase mb-6">
+        <span data-i18n="hero_badge">0% Commission • 25 Districts • Verified Listings</span>
+      </div>
+
+      <h1 class="font-serif-display text-4xl sm:text-6xl lg:text-7xl font-bold text-white leading-[1.06] mb-5">
+        <span data-i18n="hero_title_1">Curated Sri Lankan Weddings,</span><br class="hidden sm:inline" />
+        <span class="italic font-medium text-[#DFC285]" data-i18n="hero_title_2">Tailored by District & Budget</span>
+      </h1>
+
+      <p data-i18n="hero_desc" class="max-w-2xl mx-auto text-base sm:text-lg text-white/85 leading-relaxed mb-10">
+        Discover verified hotels, waterfront venues, photographers, bridal salons, decorators, event planners, and honeymoon escapes — organized across Sri Lanka’s 25 districts in Best, Normal Budget, and Low Budget tiers.
+      </p>
+
+      <!-- Multi-Page District & Budget Tier Search Bar -->
+      <form id="hero-search-form" class="max-w-4xl mx-auto bg-white/95 backdrop-blur-md rounded-3xl sm:rounded-full p-3 sm:p-2.5 shadow-2xl border border-[#C8A25A]/40 grid grid-cols-1 sm:grid-cols-4 gap-2.5 items-center">
+        <div class="px-3 text-left">
+          <label for="hero-category" class="block text-[10px] uppercase tracking-wider font-bold text-[#626B66]">Category</label>
+          <select id="hero-category" class="w-full bg-transparent text-sm font-semibold text-[#1B3B36] focus:outline-none py-1">
+            <option value="venues.html">Hotels & Venues</option>
+            <option value="photographers.html">Photographers</option>
+            <option value="vendors.html?category=bridal">Bridal Salons</option>
+            <option value="vendors.html?category=decor">Decorators & Florists</option>
+            <option value="event-planners.html">Event Planners</option>
+            <option value="honeymoon.html">Honeymoon Resorts</option>
+          </select>
+        </div>
+
+        <div class="px-3 text-left sm:border-l border-[#C8A25A]/25">
+          <label for="hero-district" class="block text-[10px] uppercase tracking-wider font-bold text-[#626B66]">Sri Lankan District</label>
+          <select id="hero-district" class="w-full bg-transparent text-sm font-semibold text-[#1B3B36] focus:outline-none py-1"></select>
+        </div>
+
+        <div class="px-3 text-left sm:border-l border-[#C8A25A]/25">
+          <label for="hero-tier" class="block text-[10px] uppercase tracking-wider font-bold text-[#626B66]">Budget Tier</label>
+          <select id="hero-tier" class="w-full bg-transparent text-sm font-semibold text-[#1B3B36] focus:outline-none py-1">
+            <option value="all">All Budget Tiers</option>
+            <option value="Best">Best (Luxury)</option>
+            <option value="Normal Budget">Normal Budget</option>
+            <option value="Low Budget">Low Budget</option>
+          </select>
+        </div>
+
+        <button type="submit" class="w-full h-12 rounded-2xl sm:rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white font-semibold text-sm shadow-lg transition flex items-center justify-center gap-2">
+          <span>Search Directory</span>
+          <svg class="w-4 h-4 text-[#DFC285]" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+          </svg>
+        </button>
+      </form>
+
+      <!-- Quick Stats -->
+      <div class="mt-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 text-white/85 text-xs sm:text-sm">
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#DFC285]"></span><span>25 Sri Lankan Districts</span></div>
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#DFC285]"></span><span>3 Clear Budget Tiers</span></div>
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#DFC285]"></span><span>Direct Official Booking Links</span></div>
+        <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-[#DFC285]"></span><span>1-Click Inquiry Template</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLORE BY SRI LANKAN DISTRICT -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+      <div>
+        <p class="text-xs uppercase tracking-[0.22em] text-[#C8A25A] font-semibold mb-2">Islandwide Coverage</p>
+        <h2 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#1B3B36]">Explore Wedding Districts</h2>
+      </div>
+      <div class="flex items-center gap-3">
+        <select id="quick-district-jump" class="px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none">
+          <option value="">Jump to any of 25 Districts...</option>
+        </select>
+        <a href="venues.html" class="px-5 py-2.5 rounded-full bg-[#1B3B36] text-white text-sm font-semibold hover:bg-[#122925] transition whitespace-nowrap">View All Venues</a>
+      </div>
+    </div>
+
+    <div id="home-district-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+
+    <!-- All 25 Districts Quick Chips -->
+    <div class="mt-10 p-6 rounded-3xl bg-[#F3EDE2]/70 border border-[#C8A25A]/25">
+      <p class="text-xs uppercase tracking-[0.18em] text-[#1B3B36] font-bold mb-3">Quick Filter Any of Sri Lanka’s 25 Districts:</p>
+      <div id="all-25-chips" class="flex flex-wrap gap-2"></div>
+    </div>
+  </section>
+
+  <!-- FEATURED REAL VENUES -->
+  <section class="py-20 bg-[#F3EDE2]/60 border-y border-[#C8A25A]/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+        <div>
+          <p class="text-xs uppercase tracking-[0.22em] text-[#C8A25A] font-semibold mb-2">Verified Real Venues</p>
+          <h2 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#1B3B36]">Signature Hotels & Waterfront Estates</h2>
+          <p class="text-sm text-[#626B66] mt-2">Featuring Waters Edge Colombo, The Barnhouse Sri Lanka, Paradise Inn Bolgoda, Earl’s Regency & more.</p>
+        </div>
+        <a href="venues.html" class="inline-flex items-center gap-2 text-sm font-bold text-[#1B3B36] hover:text-[#C8A25A] transition">
+          <span>Browse All Venues by District & Tier</span>
+          <span>&rarr;</span>
+        </a>
+      </div>
+
+      <div id="home-venues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    </div>
+  </section>
+
+  <!-- MULTI-PAGE DIRECTORY CATEGORIES -->
+  <section class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#C8A25A] font-semibold mb-2">Dedicated Pages</p>
+      <h2 class="font-serif-display text-4xl sm:text-5xl font-bold text-[#1B3B36]">Every Wedding Category, Organized</h2>
+      <p class="text-sm text-[#626B66] mt-2">Filter every specialist by district and budget tier — Best, Normal Budget, or Low Budget.</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <a href="photographers.html" class="luxury-card group bg-white rounded-3xl overflow-hidden border border-[#C8A25A]/20 shadow-sm">
+        <div class="h-52 overflow-hidden relative">
+          <img src="assets/images/photo-couple-sunset.jpg" alt="Sri Lankan Wedding Photographers" class="card-zoom w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 font-serif-display text-2xl font-bold text-white">Photographers & Cinema</span>
+        </div>
+        <div class="p-5 flex items-center justify-between text-sm">
+          <span class="text-[#626B66]">Studio U, Chanaka Dinesh, Vidumina & more</span>
+          <span class="font-bold text-[#1B3B36] group-hover:translate-x-1 transition">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="vendors.html?category=bridal" class="luxury-card group bg-white rounded-3xl overflow-hidden border border-[#C8A25A]/20 shadow-sm">
+        <div class="h-52 overflow-hidden relative">
+          <img src="assets/images/vendor-bridal.jpg" alt="Sri Lankan Bridal Salons" class="card-zoom w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 font-serif-display text-2xl font-bold text-white">Bridal Salons</span>
+        </div>
+        <div class="p-5 flex items-center justify-between text-sm">
+          <span class="text-[#626B66]">Ramani Fernando, Salon Nayana, ALEE & more</span>
+          <span class="font-bold text-[#1B3B36] group-hover:translate-x-1 transition">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="vendors.html?category=decor" class="luxury-card group bg-white rounded-3xl overflow-hidden border border-[#C8A25A]/20 shadow-sm">
+        <div class="h-52 overflow-hidden relative">
+          <img src="assets/images/vendor-decor.jpg" alt="Poruwa and Floral Decorators" class="card-zoom w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 font-serif-display text-2xl font-bold text-white">Poruwa & Floral Decor</span>
+        </div>
+        <div class="p-5 flex items-center justify-between text-sm">
+          <span class="text-[#626B66]">Lassana Weddings, Poruwa.lk & 25 Districts</span>
+          <span class="font-bold text-[#1B3B36] group-hover:translate-x-1 transition">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="event-planners.html" class="luxury-card group bg-white rounded-3xl overflow-hidden border border-[#C8A25A]/20 shadow-sm">
+        <div class="h-52 overflow-hidden relative">
+          <img src="assets/images/photo-poruwa.jpg" alt="Sri Lankan Wedding Event Planners" class="card-zoom w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 font-serif-display text-2xl font-bold text-white">Event Planners</span>
+        </div>
+        <div class="p-5 flex items-center justify-between text-sm">
+          <span class="text-[#626B66]">Magical Moments, Kairos, Anywhera & more</span>
+          <span class="font-bold text-[#1B3B36] group-hover:translate-x-1 transition">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="honeymoon.html" class="luxury-card group bg-white rounded-3xl overflow-hidden border border-[#C8A25A]/20 shadow-sm">
+        <div class="h-52 overflow-hidden relative">
+          <img src="assets/images/venue-galle.jpg" alt="Honeymoon Destinations Sri Lanka" class="card-zoom w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent"></div>
+          <span class="absolute bottom-4 left-5 font-serif-display text-2xl font-bold text-white">Honeymoon Escapes</span>
+        </div>
+        <div class="p-5 flex items-center justify-between text-sm">
+          <span class="text-[#626B66]">Jetwing Vil Uyana, Cape Weligama & more</span>
+          <span class="font-bold text-[#1B3B36] group-hover:translate-x-1 transition">&rarr;</span>
+        </div>
+      </a>
+
+      <a href="planner.html" class="luxury-card group bg-[#1B3B36] rounded-3xl overflow-hidden border border-[#C8A25A]/40 shadow-sm text-white flex flex-col justify-between p-7">
+        <div>
+          <span class="inline-block px-3 py-1 rounded-full bg-[#C8A25A]/20 text-[#DFC285] text-xs font-bold uppercase tracking-wider mb-4">Interactive Toolkit</span>
+          <h3 class="font-serif-display text-3xl font-bold mb-2">Budget Tracker & Checklist</h3>
+          <p class="text-sm text-white/75 leading-relaxed">Plan your LKR wedding budget, track Nekath & Poruwa milestones, and manage your saved venue & vendor shortlist.</p>
+        </div>
+        <div class="pt-6 flex items-center justify-between text-sm font-bold text-[#DFC285]">
+          <span>Open Planner Toolkit</span>
+          <span class="group-hover:translate-x-1 transition">&rarr;</span>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- HONEYMOON SPOTLIGHT: JETWING VIL UYANA -->
+  <section class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-[2rem] bg-[#122925] overflow-hidden grid grid-cols-1 lg:grid-cols-2 border border-[#C8A25A]/30 shadow-2xl">
+      <div class="relative min-h-[320px] bg-[#1B3B36]">
+        <img src="assets/images/placeholders/honeymoon.svg" alt="Jetwing Vil Uyana Sigiriya Honeymoon" class="w-full h-full object-cover" />
+        <span class="absolute top-5 left-5 px-3.5 py-1.5 rounded-full bg-[#C8A25A] text-[#122925] text-xs font-bold uppercase tracking-wider">#1 Honeymoon Spotlight</span>
+      </div>
+      <div class="p-8 sm:p-12 flex flex-col justify-center text-white">
+        <p class="text-xs uppercase tracking-[0.22em] text-[#DFC285] font-semibold mb-2">Sigiriya • Matale District</p>
+        <h2 class="font-serif-display text-4xl font-bold mb-4">Begin Forever at Jetwing Vil Uyana</h2>
+        <p class="text-sm text-white/80 leading-relaxed mb-6">
+          Ordered from Sri Lanka’s most celebrated eco-luxury private pool dwellings down to scenic mid-range retreats and serene budget lakeside mini-moons — explore verified resorts with direct official booking links.
+        </p>
+        <div class="flex flex-wrap gap-3">
+          <a href="honeymoon.html" class="px-6 py-3 rounded-full bg-[#C8A25A] hover:bg-[#b89149] text-[#122925] text-sm font-bold transition">Explore Honeymoon Directory</a>
+          <a id="vil-uyana-direct" href="https://www.jetwinghotels.com/jetwing-vil-uyana/" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full border border-white/30 hover:bg-white/10 text-white text-sm font-semibold transition">Visit Jetwing Vil Uyana ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL DATA INTEGRITY BANNER -->
+  <section class="pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="rounded-3xl bg-white border border-[#C8A25A]/30 p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <p class="text-xs uppercase tracking-[0.2em] text-[#C8A25A] font-bold mb-1">Zero Fake Data Policy</p>
+        <h3 class="font-serif-display text-2xl sm:text-3xl font-bold text-[#1B3B36] mb-2">Transparent Pricing & Verified Official Links</h3>
+        <p class="text-sm text-[#626B66]">
+          We never invent phone numbers, guest capacities, or per-plate rates. Where live pricing is not published officially, we show <strong>"Contact for quote"</strong> and let you copy a ready-to-send inquiry template or visit the official website directly.
+        </p>
+      </div>
+      <button type="button" onclick="window.openClaimModal('Submit or Update Sri Lankan Business')" class="px-6 py-3 rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white text-sm font-semibold shrink-0 transition">
+        Claim / Update a Listing
+      </button>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.CEYLON_VOWS_DATA;
+
+      // Populate Hero & Quick Jump District selects (All 25 Districts)
+      window.populateDistrictSelect(document.getElementById('hero-district'), true);
+      const jumpSelect = document.getElementById('quick-district-jump');
+      data.districts.forEach(d => {
+        const opt = document.createElement('option');
+        opt.value = d.id;
+        opt.textContent = `${d.name} (${d.province})`;
+        jumpSelect.appendChild(opt);
+      });
+      jumpSelect.addEventListener('change', () => {
+        if (jumpSelect.value) window.location.href = `venues.html?district=${jumpSelect.value}`;
+      });
+
+      // Hero search submit
+      document.getElementById('hero-search-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const cat = document.getElementById('hero-category').value;
+        const dist = document.getElementById('hero-district').value;
+        const tier = document.getElementById('hero-tier').value;
+        const sep = cat.includes('?') ? '&' : '?';
+        const params = new URLSearchParams();
+        if (dist && dist !== 'all') params.set('district', dist);
+        if (tier && tier !== 'all') params.set('tier', tier);
+        const qs = params.toString();
+        window.location.href = qs ? `${cat}${sep}${qs}` : cat;
+      });
+
+      // 8 Priority Venue Districts (Galle, Kalutara, Colombo, Matara, Kandy, Kegalle, Gampaha, Ratnapura)
+      const featuredDistrictIds = data.venueFocusDistricts;
+      const districtGrid = document.getElementById('home-district-grid');
+      districtGrid.innerHTML = featuredDistrictIds.map(id => {
+        const d = data.districts.find(x => x.id === id);
+        return `
+          <a href="venues.html?district=${d.id}" class="luxury-card group relative h-56 rounded-3xl overflow-hidden shadow-md block bg-[#122925]">
+            <img src="${d.image}" alt="${d.name} Wedding Venues" loading="lazy" class="card-zoom w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#122925]/95 via-[#122925]/25 to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 text-white">
+              <p class="text-[10px] uppercase tracking-[0.2em] text-[#DFC285] font-semibold">${d.province}</p>
+              <h3 class="font-serif-display text-2xl font-bold">${d.name}</h3>
+              <p class="text-xs text-white/80 line-clamp-1 mt-0.5">${d.tagline}</p>
+            </div>
+          </a>
+        `;
+      }).join('');
+
+      // All 25 District chips
+      document.getElementById('all-25-chips').innerHTML = data.districts.map(d => `
+        <a href="venues.html?district=${d.id}" class="px-3.5 py-1.5 rounded-full bg-white hover:bg-[#1B3B36] hover:text-white text-xs font-semibold text-[#1B3B36] border border-[#C8A25A]/30 transition">
+          ${d.name}
+        </a>
+      `).join('');
+
+      // Featured Real Venues Grid (uses unified card renderer)
+      function renderFeaturedVenues() {
+        const featuredVenues = data.venues.filter(v => v.featured).slice(0, 6);
+        document.getElementById('home-venues-grid').innerHTML = featuredVenues.map(v => window.renderDirectoryCard({
+          id: v.id,
+          itemType: 'Venue',
+          name: v.name,
+          district: v.district,
+          location: v.location,
+          tier: v.tier,
+          subLabel: v.type,
+          verificationStatus: v.verificationStatus,
+          priceLabel: v.priceLabel,
+          capacityLabel: v.capacityLabel,
+          website: v.website,
+          image: v.image,
+          gallery: v.gallery,
+          badge: v.type,
+          description: v.description,
+          items: v.amenities,
+          href: 'venues.html',
+          utmCampaign: 'home_featured_venues'
+        })).join('');
+      }
+      renderFeaturedVenues();
+      window.addEventListener('cv-lang-change', () => {
+        window.populateDistrictSelect(document.getElementById('hero-district'), true);
+        renderFeaturedVenues();
+      });
+
+      // Add UTM to Vil Uyana CTA
+      const vilLink = document.getElementById('vil-uyana-direct');
+      if (vilLink) vilLink.href = window.buildUTMUrl(vilLink.href, 'home_honeymoon_spotlight');
+    });
+  </script>
+</body>
+</html>

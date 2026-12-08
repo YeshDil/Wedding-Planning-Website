@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridal Salons, Decorators & Wedding Services | Ceylon Vows Sri Lanka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#1F2421]">
+  <div id="site-navbar"></div>
+
+  <section class="pt-32 pb-12 bg-[#122925] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#DFC285] font-semibold mb-2">25 Districts (15 Decorators/District Target) • 3 Budget Tiers</p>
+      <h1 data-i18n="vendors_title" class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-3">Bridal Salons, Decorators & Services</h1>
+      <p data-i18n="vendors_sub" class="max-w-2xl text-sm sm:text-base text-white/80">
+        Explore verified Sri Lankan bridal salons, decorators (scaling across all 25 districts), cakes & wedding transport.
+      </p>
+    </div>
+  </section>
+
+  <section class="sticky top-20 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#C8A25A]/25 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div id="vendor-tabs" class="flex flex-wrap gap-2">
+        <button type="button" data-cat="all" class="px-4 py-2 rounded-full text-xs font-semibold border transition filter-pill-active">All Services</button>
+        <button type="button" data-cat="bridal" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#1B3B36] border-[#C8A25A]/30 transition">Bridal Salons</button>
+        <button type="button" data-cat="decor" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#1B3B36] border-[#C8A25A]/30 transition">Decorators & Poruwa</button>
+        <button type="button" data-cat="cakes" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#1B3B36] border-[#C8A25A]/30 transition">Cakes & Catering</button>
+        <button type="button" data-cat="entertainment" class="px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#1B3B36] border-[#C8A25A]/30 transition">Cars & Entertainment</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="vendor-search" type="text" placeholder="Search bridal salon, florist, Poruwa, cake..." class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm focus:outline-none focus:border-[#1B3B36]" />
+        <select id="vendor-district-select" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none"></select>
+        <select id="vendor-tier-select" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none">
+          <option value="all">All Budget Tiers (Best / Normal / Low)</option>
+          <option value="Best">Best (Luxury)</option>
+          <option value="Normal Budget">Normal Budget</option>
+          <option value="Low Budget">Low Budget (Clean Text Cards)</option>
+        </select>
+      </div>
+
+      <div class="flex items-center justify-between text-xs">
+        <span id="vendor-count" class="font-semibold text-[#626B66]"></span>
+        <button id="vendor-reset" type="button" data-i18n="btn_reset" class="font-bold text-[#1B3B36] underline">Reset Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[50vh]">
+    <div id="vendor-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <div id="vendor-loadmore-wrap" class="hidden text-center mt-10">
+      <button id="vendor-loadmore-btn" type="button" data-i18n="btn_load_more" class="px-8 py-3 rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white text-sm font-semibold shadow-md transition">
+        Load More Listings
+      </button>
+    </div>
+    <div id="vendor-empty" class="hidden text-center py-16 bg-white rounded-3xl border border-[#C8A25A]/25 p-8">
+      <h3 class="font-serif-display text-3xl font-bold text-[#1B3B36] mb-2">No Direct Listings in This Filter Yet</h3>
+      <p class="text-sm text-[#626B66] max-w-lg mx-auto mb-6">
+        Our 25-district decorator & bridal directory is strictly verified with zero fake entries. Submit a local specialist in this district or reset filters.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="vendor-empty-reset" type="button" class="px-6 py-2.5 rounded-full bg-[#1B3B36] text-white text-sm font-semibold">Show All Services</button>
+        <button type="button" onclick="window.openClaimModal('Submit New Bridal / Decorator Listing')" class="px-6 py-2.5 rounded-full border border-[#C8A25A] text-[#1B3B36] text-sm font-semibold">+ Submit District Vendor</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.CEYLON_VOWS_DATA;
+      const PAGE_SIZE = 9;
+      let visibleLimit = PAGE_SIZE;
+
+      const searchEl = document.getElementById('vendor-search');
+      const districtEl = document.getElementById('vendor-district-select');
+      const tierEl = document.getElementById('vendor-tier-select');
+      const gridEl = document.getElementById('vendor-grid');
+      const emptyEl = document.getElementById('vendor-empty');
+      const countEl = document.getElementById('vendor-count');
+      const loadWrap = document.getElementById('vendor-loadmore-wrap');
+      const tabBtns = document.querySelectorAll('#vendor-tabs button');
+
+      let activeCategory = window.getQueryParam('category') || 'all';
+      window.populateDistrictSelect(districtEl, true);
+
+      const qDist = window.getQueryParam('district');
+      const qTier = window.getQueryParam('tier');
+      if (qDist && data.districts.some(d => d.id === qDist)) districtEl.value = qDist;
+      if (qTier && data.tiers.includes(qTier)) tierEl.value = qTier;
+
+      function syncTabStyles() {
+        tabBtns.forEach(btn => {
+          btn.className = btn.dataset.cat === activeCategory
+            ? 'px-4 py-2 rounded-full text-xs font-semibold border transition filter-pill-active'
+            : 'px-4 py-2 rounded-full text-xs font-semibold border bg-white text-[#1B3B36] border-[#C8A25A]/30 hover:border-[#1B3B36] transition';
+        });
+      }
+
+      function render() {
+        const q = searchEl.value.trim().toLowerCase();
+        const dist = districtEl.value;
+        const tier = tierEl.value;
+
+        const filtered = data.vendors.filter(v => {
+          const matchCat = activeCategory === 'all' || v.category === activeCategory;
+          const matchDist = dist === 'all' || v.district === dist;
+          const matchTier = tier === 'all' || v.tier === tier;
+          const matchQ = !q || v.name.toLowerCase().includes(q) || v.categoryLabel.toLowerCase().includes(q) || v.location.toLowerCase().includes(q);
+          return matchCat && matchDist && matchTier && matchQ;
+        });
+
+        const visible = filtered.slice(0, visibleLimit);
+        countEl.textContent = `Showing ${visible.length} of ${filtered.length} specialist${filtered.length === 1 ? '' : 's'}`;
+
+        if (!filtered.length) {
+          gridEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          loadWrap.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        loadWrap.classList.toggle('hidden', visible.length >= filtered.length);
+
+        gridEl.innerHTML = visible.map(v => window.renderDirectoryCard({
+          id: v.id,
+          itemType: v.categoryLabel,
+          name: v.name,
+          district: v.district,
+          location: v.location,
+          tier: v.tier,
+          subLabel: v.categoryLabel,
+          verificationStatus: v.verificationStatus,
+          priceLabel: v.priceLabel,
+          website: v.website,
+          image: v.image,
+          badge: v.categoryLabel,
+          description: v.description,
+          items: v.highlights,
+          href: 'vendors.html',
+          utmCampaign: `vendors_${v.category}`
+        })).join('');
+      }
+
+      function resetAll() {
+        activeCategory = 'all';
+        searchEl.value = '';
+        districtEl.value = 'all';
+        tierEl.value = 'all';
+        visibleLimit = PAGE_SIZE;
+        syncTabStyles();
+        render();
+      }
+
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeCategory = btn.dataset.cat;
+          visibleLimit = PAGE_SIZE;
+          syncTabStyles();
+          render();
+        });
+      });
+
+      searchEl.addEventListener('input', () => { visibleLimit = PAGE_SIZE; render(); });
+      districtEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; render(); });
+      tierEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; render(); });
+      document.getElementById('vendor-loadmore-btn').addEventListener('click', () => { visibleLimit += PAGE_SIZE; render(); });
+      document.getElementById('vendor-reset').addEventListener('click', resetAll);
+      document.getElementById('vendor-empty-reset').addEventListener('click', resetAll);
+
+      window.addEventListener('cv-lang-change', () => {
+        const cur = districtEl.value;
+        window.populateDistrictSelect(districtEl, true);
+        districtEl.value = cur;
+        render();
+      });
+
+      syncTabStyles();
+      render();
+    });
+  </script>
+</body>
+</html>

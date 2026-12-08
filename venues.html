@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hotels & Wedding Venues by District | Ceylon Vows Sri Lanka</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#1F2421]">
+  <div id="site-navbar"></div>
+
+  <!-- Page Header -->
+  <section class="pt-32 pb-12 bg-[#122925] text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#DFC285] font-semibold mb-2">8 Priority Districts (500/District Target) • 25 Districts Supported</p>
+      <h1 data-i18n="venues_title" class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-3">Hotels & Wedding Venues</h1>
+      <p data-i18n="venues_sub" class="max-w-2xl text-sm sm:text-base text-white/80">
+        Scaling toward 500 venues across each of our 8 priority districts (Galle, Kalutara, Colombo, Matara, Kandy, Kegalle, Gampaha, Ratnapura) and all 25 districts — in Best, Normal Budget & Low Budget tiers.
+      </p>
+    </div>
+  </section>
+
+  <!-- Filter Controls -->
+  <section class="sticky top-20 z-30 bg-[#FAF7F2]/95 backdrop-blur-md border-b border-[#C8A25A]/25 py-5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <input id="venue-search" type="text" placeholder="Search venue name, city (e.g. Waters Edge, Barnhouse, Bolgoda)..." class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm focus:outline-none focus:border-[#1B3B36]" />
+        <select id="venue-district-select" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none focus:border-[#1B3B36]"></select>
+        <select id="venue-tier-select" class="w-full px-4 py-2.5 rounded-full bg-white border border-[#C8A25A]/35 text-sm font-medium text-[#1B3B36] focus:outline-none focus:border-[#1B3B36]">
+          <option value="all">All Budget Tiers (Best / Normal / Low)</option>
+          <option value="Best">Best (Luxury)</option>
+          <option value="Normal Budget">Normal Budget</option>
+          <option value="Low Budget">Low Budget (Clean Text Cards)</option>
+        </select>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div id="venue-district-pills" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+        <div class="flex items-center gap-3 shrink-0">
+          <span id="venue-count" class="text-xs font-semibold text-[#626B66]"></span>
+          <button id="venue-reset-btn" type="button" data-i18n="btn_reset" class="text-xs font-bold text-[#1B3B36] hover:text-[#C8A25A] underline">Reset Filters</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results Grid + Load More -->
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 min-h-[50vh]">
+    <div id="venues-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+    <div id="venues-loadmore-wrap" class="hidden text-center mt-10">
+      <button id="venues-loadmore-btn" type="button" data-i18n="btn_load_more" class="px-8 py-3 rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white text-sm font-semibold shadow-md transition">
+        Load More Listings
+      </button>
+    </div>
+    <div id="venues-empty" class="hidden text-center py-16 bg-white rounded-3xl border border-[#C8A25A]/25 p-8">
+      <h3 class="font-serif-display text-3xl font-bold text-[#1B3B36] mb-2">No Direct Venue Match in This Filter Yet</h3>
+      <p class="text-sm text-[#626B66] max-w-lg mx-auto mb-6">
+        We only display verified Sri Lankan venues without inventing fake data. Reset filters or submit a verified venue in this district.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <button id="empty-reset-btn" type="button" class="px-6 py-2.5 rounded-full bg-[#1B3B36] text-white text-sm font-semibold">Show All Districts</button>
+        <button type="button" onclick="window.openClaimModal('Suggest a Venue for This District')" class="px-6 py-2.5 rounded-full border border-[#C8A25A] text-[#1B3B36] text-sm font-semibold">+ Submit Verified Venue</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.CEYLON_VOWS_DATA;
+      const PAGE_SIZE = 9;
+      let visibleLimit = PAGE_SIZE;
+
+      const searchEl = document.getElementById('venue-search');
+      const districtEl = document.getElementById('venue-district-select');
+      const tierEl = document.getElementById('venue-tier-select');
+      const pillsEl = document.getElementById('venue-district-pills');
+      const gridEl = document.getElementById('venues-grid');
+      const emptyEl = document.getElementById('venues-empty');
+      const countEl = document.getElementById('venue-count');
+      const loadWrap = document.getElementById('venues-loadmore-wrap');
+
+      window.populateDistrictSelect(districtEl, true);
+      const qDistrict = window.getQueryParam('district');
+      const qTier = window.getQueryParam('tier');
+      if (qDistrict && data.districts.some(d => d.id === qDistrict)) districtEl.value = qDistrict;
+      if (qTier && data.tiers.includes(qTier)) tierEl.value = qTier;
+
+      // 8 Priority Venue Districts first in quick pills
+      const quickDistricts = ['all', ...data.venueFocusDistricts];
+
+      function renderPills() {
+        const active = districtEl.value;
+        pillsEl.innerHTML = quickDistricts.map(id => {
+          const label = id === 'all' ? window.t('all_districts') : window.getDistrictName(id);
+          const isActive = active === id;
+          return `<button type="button" data-dist="${id}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap transition ${
+            isActive ? 'filter-pill-active' : 'bg-white text-[#1B3B36] border-[#C8A25A]/30 hover:border-[#1B3B36]'
+          }">${label}</button>`;
+        }).join('');
+        pillsEl.querySelectorAll('button').forEach(btn => {
+          btn.addEventListener('click', () => {
+            districtEl.value = btn.dataset.dist;
+            visibleLimit = PAGE_SIZE;
+            renderPills();
+            renderVenues();
+          });
+        });
+      }
+
+      function renderVenues() {
+        const q = searchEl.value.trim().toLowerCase();
+        const dist = districtEl.value;
+        const tier = tierEl.value;
+
+        const filtered = data.venues.filter(v => {
+          const matchDist = dist === 'all' || v.district === dist;
+          const matchTier = tier === 'all' || v.tier === tier;
+          const matchQ = !q || v.name.toLowerCase().includes(q) || v.location.toLowerCase().includes(q) || v.type.toLowerCase().includes(q) || window.getDistrictName(v.district).toLowerCase().includes(q);
+          return matchDist && matchTier && matchQ;
+        });
+
+        const visible = filtered.slice(0, visibleLimit);
+        countEl.textContent = `Showing ${visible.length} of ${filtered.length} verified`;
+
+        if (!filtered.length) {
+          gridEl.innerHTML = '';
+          emptyEl.classList.remove('hidden');
+          loadWrap.classList.add('hidden');
+          return;
+        }
+        emptyEl.classList.add('hidden');
+        loadWrap.classList.toggle('hidden', visible.length >= filtered.length);
+
+        gridEl.innerHTML = visible.map(v => window.renderDirectoryCard({
+          id: v.id,
+          itemType: 'Venue',
+          name: v.name,
+          district: v.district,
+          location: v.location,
+          tier: v.tier,
+          subLabel: v.type,
+          verificationStatus: v.verificationStatus,
+          priceLabel: v.priceLabel,
+          capacityLabel: v.capacityLabel,
+          website: v.website,
+          image: v.image,
+          gallery: v.gallery,
+          badge: v.type,
+          description: v.description,
+          items: v.amenities,
+          href: 'venues.html',
+          utmCampaign: 'venues_directory'
+        })).join('');
+      }
+
+      function resetAll() {
+        searchEl.value = '';
+        districtEl.value = 'all';
+        tierEl.value = 'all';
+        visibleLimit = PAGE_SIZE;
+        renderPills();
+        renderVenues();
+      }
+
+      searchEl.addEventListener('input', () => { visibleLimit = PAGE_SIZE; renderVenues(); });
+      districtEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; renderPills(); renderVenues(); });
+      tierEl.addEventListener('change', () => { visibleLimit = PAGE_SIZE; renderVenues(); });
+      document.getElementById('venues-loadmore-btn').addEventListener('click', () => { visibleLimit += PAGE_SIZE; renderVenues(); });
+      document.getElementById('venue-reset-btn').addEventListener('click', resetAll);
+      document.getElementById('empty-reset-btn').addEventListener('click', resetAll);
+
+      window.addEventListener('cv-lang-change', () => {
+        const cur = districtEl.value;
+        window.populateDistrictSelect(districtEl, true);
+        districtEl.value = cur;
+        renderPills();
+        renderVenues();
+      });
+
+      renderPills();
+      renderVenues();
+    });
+  </script>
+</body>
+</html>

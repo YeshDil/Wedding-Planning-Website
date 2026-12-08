@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wedding Planner Toolkit (Budget, Checklist & Shortlist) | Ceylon Vows</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="bg-[#FAF7F2] text-[#1F2421]">
+  <div id="site-navbar"></div>
+
+  <section class="pt-32 pb-12 bg-[#122925] text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <p class="text-xs uppercase tracking-[0.22em] text-[#DFC285] font-semibold mb-2">Interactive LocalStorage Toolkit</p>
+      <h1 class="font-serif-display text-4xl sm:text-5xl lg:text-6xl font-bold mb-3">Wedding Planner Toolkit</h1>
+      <p class="max-w-2xl text-sm sm:text-base text-white/80">
+        Track your own confirmed quotes in LKR, follow Sri Lankan Nekath & Poruwa milestones, and manage your saved venues, photographers, bridal salons, and honeymoon shortlist.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+    <!-- 1. SAVED SHORTLIST -->
+    <section id="shortlist" class="bg-white rounded-3xl border border-[#C8A25A]/25 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#C8A25A] font-bold">Saved Favorites</p>
+          <h2 class="font-serif-display text-3xl font-bold text-[#1B3B36]">Your Wedding Shortlist</h2>
+        </div>
+        <span id="shortlist-summary" class="text-xs font-semibold text-[#626B66]"></span>
+      </div>
+      <div id="shortlist-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+      <div id="shortlist-empty" class="hidden text-center py-10 bg-[#FAF7F2] rounded-2xl border border-dashed border-[#C8A25A]/40">
+        <p class="text-sm text-[#626B66] mb-4">You haven’t saved any venues, photographers, or honeymoon resorts yet. Tap the heart icon on any listing to save it here.</p>
+        <a href="venues.html" class="inline-block px-5 py-2.5 rounded-full bg-[#1B3B36] text-white text-xs font-semibold">Explore Venues by District</a>
+      </div>
+    </section>
+
+    <!-- 2. BUDGET TRACKER (USER INPUT + ESTIMATED GUIDE) -->
+    <section class="bg-white rounded-3xl border border-[#C8A25A]/25 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#C8A25A] font-bold">Estimated Allocation & Quote Log</p>
+          <h2 class="font-serif-display text-3xl font-bold text-[#1B3B36]">Personal Wedding Budget Tracker (LKR)</h2>
+          <p class="text-xs text-[#626B66] mt-1">Enter your own target budget and actual vendor quotes you receive. Sample splits are labeled <strong>Estimated</strong> only.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <label class="text-xs font-semibold text-[#1B3B36]">Target Budget (LKR):</label>
+          <input id="budget-total-input" type="number" step="50000" min="100000" class="w-44 px-4 py-2 rounded-xl bg-[#FAF7F2] border border-[#C8A25A]/40 text-sm font-bold text-[#1B3B36]" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+        <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#C8A25A]/20">
+          <p class="text-xs text-[#626B66]">Target Budget</p>
+          <p id="stat-target" class="text-2xl font-bold text-[#1B3B36] mt-1"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#C8A25A]/20">
+          <p class="text-xs text-[#626B66]">Logged Vendor Quotes</p>
+          <p id="stat-spent" class="text-2xl font-bold text-[#1B3B36] mt-1"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-[#1B3B36] text-white">
+          <p class="text-xs text-[#DFC285]">Remaining Buffer</p>
+          <p id="stat-remaining" class="text-2xl font-bold mt-1"></p>
+        </div>
+      </div>
+
+      <div id="budget-rows" class="space-y-3"></div>
+    </section>
+
+    <!-- 3. SRI LANKAN WEDDING CHECKLIST -->
+    <section class="bg-white rounded-3xl border border-[#C8A25A]/25 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+        <div>
+          <p class="text-xs uppercase tracking-[0.2em] text-[#C8A25A] font-bold">Nekath & Poruwa Timeline</p>
+          <h2 class="font-serif-display text-3xl font-bold text-[#1B3B36]">Sri Lankan Wedding Checklist</h2>
+        </div>
+        <span id="checklist-progress-label" class="px-4 py-1.5 rounded-full bg-[#F3EDE2] text-[#1B3B36] text-xs font-bold"></span>
+      </div>
+
+      <form id="add-task-form" class="flex gap-2 mb-6">
+        <input id="new-task-input" type="text" required placeholder="Add your own milestone (e.g. Confirm Jayamangala Gatha choir)..." class="flex-1 px-4 py-2.5 rounded-full bg-[#FAF7F2] border border-[#C8A25A]/35 text-sm focus:outline-none focus:border-[#1B3B36]" />
+        <button type="submit" class="px-6 py-2.5 rounded-full bg-[#1B3B36] hover:bg-[#122925] text-white text-xs font-semibold shrink-0 transition">Add Task</button>
+      </form>
+
+      <div id="checklist-container" class="space-y-2.5"></div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const data = window.CEYLON_VOWS_DATA;
+
+      // 1. SHORTLIST
+      function renderShortlist() {
+        const list = window.getShortlist();
+        const grid = document.getElementById('shortlist-grid');
+        const empty = document.getElementById('shortlist-empty');
+        document.getElementById('shortlist-summary').textContent = `${list.length} saved item${list.length === 1 ? '' : 's'}`;
+
+        if (!list.length) {
+          grid.innerHTML = '';
+          empty.classList.remove('hidden');
+          return;
+        }
+        empty.classList.add('hidden');
+        grid.innerHTML = list.map(item => {
+          const utmUrl = item.website && item.website.startsWith('http') ? window.buildUTMUrl(item.website, 'planner_shortlist') : null;
+          const showImg = item.image && item.tier !== 'Low Budget';
+          return `
+            <div class="rounded-2xl bg-[#FAF7F2] border border-[#C8A25A]/25 overflow-hidden flex flex-col">
+              ${showImg ? `<div class="h-36 relative"><img src="${item.image}" alt="${item.name}" class="w-full h-full object-cover" /><span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-[#122925]/85 text-[#DFC285] text-[10px] font-semibold">${item.type}</span></div>` : `<div class="px-4 pt-3.5 pb-2 bg-[#F3EDE2]/70 border-b border-[#C8A25A]/20 flex items-center gap-2"><span class="px-2.5 py-0.5 rounded-full bg-[#122925] text-[#DFC285] text-[10px] font-semibold">${item.type}</span>${item.tier ? window.renderTierBadge(item.tier) : ''}</div>`}
+              <div class="p-4 flex-1 flex flex-col justify-between">
+                <div>
+                  <h4 class="font-serif-display text-xl font-bold text-[#1B3B36]">${item.name}</h4>
+                  <p class="text-xs text-[#626B66] mb-2">${window.getDistrictName(item.district)} • ${item.tier || ''}</p>
+                </div>
+                <div class="flex flex-wrap gap-2 pt-2">
+                  <button type="button" onclick='window.copyInquiryTemplate(${JSON.stringify(item.name)}, ${JSON.stringify(window.getDistrictName(item.district))}, ${JSON.stringify(item.type)})' class="px-3 py-1.5 rounded-full bg-white border border-[#C8A25A]/40 text-xs font-semibold text-[#1B3B36]">Copy Inquiry</button>
+                  ${utmUrl ? `<a href="${utmUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#1B3B36] text-white text-xs font-semibold">Official ↗</a>` : ''}
+                  <button type="button" onclick='window.toggleShortlist(${JSON.stringify(item).replace(/'/g, "&apos;")})' class="ml-auto text-xs text-rose-600 font-semibold hover:underline">Remove</button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+      window.onShortlistChange = renderShortlist;
+      renderShortlist();
+
+      // 2. BUDGET TRACKER
+      const BUDGET_KEY = 'ceylonVowsBudgetV2';
+      const defaultBudgetState = {
+        total: 3500000,
+        categories: [
+          { id: 'b1', name: 'Venue & Banquet Catering (Estimated 45%)', pct: 0.45, logged: 0 },
+          { id: 'b2', name: 'Photography & Cinematography (Estimated 12%)', pct: 0.12, logged: 0 },
+          { id: 'b3', name: 'Bridal Salon, Osariya & Groom Attire (Estimated 13%)', pct: 0.13, logged: 0 },
+          { id: 'b4', name: 'Poruwa, Florals & Lighting Decor (Estimated 14%)', pct: 0.14, logged: 0 },
+          { id: 'b5', name: 'Event Planner, Magul Bera & Band/DJ (Estimated 8%)', pct: 0.08, logged: 0 },
+          { id: 'b6', name: 'Honeymoon, Cake & Contingency (Estimated 8%)', pct: 0.08, logged: 0 }
+        ]
+      };
+      let budgetState = JSON.parse(localStorage.getItem(BUDGET_KEY) || 'null') || defaultBudgetState;
+      const totalInput = document.getElementById('budget-total-input');
+      totalInput.value = budgetState.total;
+
+      function saveAndRenderBudget() {
+        localStorage.setItem(BUDGET_KEY, JSON.stringify(budgetState));
+        const spent = budgetState.categories.reduce((s, c) => s + (Number(c.logged) || 0), 0);
+        const rem = budgetState.total - spent;
+
+        document.getElementById('stat-target').textContent = window.formatLKR(budgetState.total);
+        document.getElementById('stat-spent').textContent = window.formatLKR(spent);
+        document.getElementById('stat-remaining').textContent = window.formatLKR(rem);
+
+        document.getElementById('budget-rows').innerHTML = budgetState.categories.map((cat, idx) => {
+          const est = Math.round(budgetState.total * cat.pct);
+          return `
+            <div class="p-4 rounded-2xl bg-[#FAF7F2] border border-[#C8A25A]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div>
+                <p class="text-sm font-bold text-[#1B3B36]">${cat.name}</p>
+                <p class="text-xs text-[#626B66]">Estimated Guideline: ${window.formatLKR(est)}</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <label class="text-xs text-[#626B66]">Your Quote (LKR):</label>
+                <input type="number" min="0" step="5000" value="${cat.logged}" data-budget-idx="${idx}" class="budget-cat-input w-36 px-3 py-1.5 rounded-xl bg-white border border-[#C8A25A]/35 text-sm font-semibold text-[#1B3B36]" />
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.budget-cat-input').forEach(inp => {
+          inp.addEventListener('change', () => {
+            const idx = Number(inp.dataset.budgetIdx);
+            budgetState.categories[idx].logged = Math.max(0, Number(inp.value) || 0);
+            saveAndRenderBudget();
+          });
+        });
+      }
+
+      totalInput.addEventListener('change', () => {
+        budgetState.total = Math.max(100000, Number(totalInput.value) || 100000);
+        saveAndRenderBudget();
+      });
+      saveAndRenderBudget();
+
+      // 3. CHECKLIST
+      const CHECKLIST_KEY = 'ceylonVowsChecklistV2';
+      let tasks = JSON.parse(localStorage.getItem(CHECKLIST_KEY) || 'null') || data.defaultChecklist;
+
+      function saveAndRenderChecklist() {
+        localStorage.setItem(CHECKLIST_KEY, JSON.stringify(tasks));
+        const doneCount = tasks.filter(t => t.done).length;
+        document.getElementById('checklist-progress-label').textContent = `${doneCount} of ${tasks.length} Completed`;
+
+        document.getElementById('checklist-container').innerHTML = tasks.map((t, idx) => `
+          <div class="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-[#FAF7F2] border border-[#C8A25A]/20">
+            <div class="flex items-center gap-3 flex-1">
+              <input id="chk-${t.id}" type="checkbox" ${t.done ? 'checked' : ''} data-task-idx="${idx}" class="custom-check hidden" />
+              <label for="chk-${t.id}" class="flex items-center gap-3 cursor-pointer flex-1">
+                <span class="check-box w-5 h-5 rounded-md border-2 border-[#C8A25A] flex items-center justify-center shrink-0 transition">
+                  ${t.done ? '<svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>' : ''}
+                </span>
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider font-bold text-[#C8A25A]">${t.phase}</span>
+                  <span class="check-text text-sm font-medium text-[#1F2421]">${t.title}</span>
+                </div>
+              </label>
+            </div>
+            <button type="button" data-del-idx="${idx}" class="text-xs text-[#626B66] hover:text-rose-600 px-2">✕</button>
+          </div>
+        `).join('');
+
+        document.querySelectorAll('[data-task-idx]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            tasks[Number(cb.dataset.taskIdx)].done = cb.checked;
+            saveAndRenderChecklist();
+          });
+        });
+        document.querySelectorAll('[data-del-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            tasks.splice(Number(btn.dataset.delIdx), 1);
+            saveAndRenderChecklist();
+          });
+        });
+      }
+
+      document.getElementById('add-task-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const inp = document.getElementById('new-task-input');
+        const val = inp.value.trim();
+        if (!val) return;
+        tasks.unshift({ id: 'u-' + Date.now(), phase: 'Custom Task', title: val, done: false });
+        inp.value = '';
+        saveAndRenderChecklist();
+        window.showToast('Added milestone to your wedding checklist!', 'success');
+      });
+
+      saveAndRenderChecklist();
+    });
+  </script>
+</body>
+</html>
